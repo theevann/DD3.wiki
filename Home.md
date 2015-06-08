@@ -2,7 +2,7 @@
 
 To create a dd3 project :
 
-_This version only works for displaying a static scatterplot_
+_This version only allows to diplay a static scatterplot_
 
 1. Initialize :
 
@@ -44,7 +44,8 @@ _This version only works for displaying a static scatterplot_
 		    `.attr("height", dd3.browser().height)`	
 		    `.append("g")`	
 		    `.attr("transform", "translate(" + dd3.browser().margin.left + "," + dd3.browser().margin.top + ")");`
-		(==> To be changed, dd3 has to provide himself the svg element to avoid problems)	
+		(==> To be changed, dd3 has to provide himself the svg element to avoid problems)
+	
 	* Say which data to send (only circles for now), for example :	
 		`svg.selectAll(".dot")`		
 		`.data(data).enter()`		
