@@ -23,30 +23,16 @@ _This version only allows to diplay a static scatterplot_
 		`//Your code here`	
 	`});`
 
-2. Adapt your d3 code :
-	* The scale :	
-		`xScale = dd3.scale.linear().range([0, dd3.cave().svgWidth]).toLocalLeft();`	
-		`yScale = dd3.scale.linear().range([dd3.cave().svgHeight, 0]).toLocalTop();`	
-	_(This tells dd3 to adapt this scale to the current screen dimensions (height or width))_
-
-	* The axis :	
-		`xAxis = dd3.svg.axis().scale(xScale).orient("bottom");`	
-		`yAxis = dd3.svg.axis().scale(yScale).orient("left");`	
-	_(Just change d3 into dd3 to make the axis translate to their right position in the browser)_	
-	
+2. Adapt your d3 code :	
 	* The data :	
 		Get your data for the scatter plot. You may provide a X scale and a Y scale, in which case these scales will be used to partition the data.	
 		`data = dd3.getData(xScale, yScale);`	
+
 	* The svg :
-		You need to add a svg element as follows	
-		`var svg = dd3.select("body").append("svg")`	
-		    `.attr("width", dd3.browser().width)`	
-		    `.attr("height", dd3.browser().height)`	
-		    `.append("g")`	
-		    `.attr("transform", "translate(" + dd3.browser().margin.left + "," + dd3.browser().margin.top + ")");`
-		(==> To be changed, dd3 has to provide himself the svg element to avoid problems)
+		You need to get the svg element added for you by dd3 : 
+		`var svg = dd3.svgCanvas`	
 	
-	* Say which data to send (only circles for now), for example :	
+	* Say which data to send, for example :	
 		`svg.selectAll(".dot")`		
 		`.data(data).enter()`		
 		`.append("circle")`		
