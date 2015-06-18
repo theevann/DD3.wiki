@@ -2,7 +2,7 @@
 
 To create a dd3 project :
 
-_This version only allows to diplay a static scatterplot_
+_This version only allows to display a static scatterplot_
 
 1. Initialize :
 
@@ -25,19 +25,19 @@ _This version only allows to diplay a static scatterplot_
 
 2. Adapt your d3 code :	
 	* The data :	
-		Get your data for the scatter plot. You may provide a X scale and a Y scale, in which case these scales will be used to partition the data.	
+		Get your data for the scatter plot. You may provide a X scale and a Y scale, in which case these scales will be used to partition the data.		
 		`data = dd3.getData(xScale, yScale);`	
 
 	* The svg :
-		You need to get the svg element added for you by dd3 : 
+		You need to get the svg element added for you by dd3 : 		
 		`var svg = dd3.svgCanvas`	
 	
-	* Say which data to send, for example :	
+	* Say which data to send, for example :			
 		`svg.selectAll(".dot")`		
 		`.data(data).enter()`		
 		`.append("circle")`		
 		`.attr("r", 5)`		
-		`.attr("cx", function (d) { return xScale(d['x']); })`	
-		`.attr("cy", function (d) { return yScale(d['y']); })`	
+		`.attr("cx", function (d) { return xScale(d.x); })`	
+		`.attr("cy", function (d) { return yScale(d.y); })`	
 		`.style("fill", function (d, i) { return "black"; })`	
 		`.send();`	
