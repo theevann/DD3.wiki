@@ -6,8 +6,25 @@ The gdo implies to use App.cshtml and Control.cshtml.
 The structure present in these files allows you to easily provide a new "test" file to test.
 We will suppose you use the structure provided for this introduction.
 
+##SETUP
+
 To define a new configuration, that is a new visualization, you will need to :
+- Add a configuration file
+- Define the function that will run the visualization in App.cshtml
+- Define the controller to run in Control.cshtml (Optionnal if your vizualisation doesn't require a controller)
+
+
 1. Add a configuration file inside the Configuration folder, give it a name and inside write : 
+```javascript
+{
+    "id": myId,
+}
+```
+
+You should replace 'myId' with an id that isn't yet given to any other dd3 visualization.
+
+2. Define 
+
 
 
 1. Initialize :
