@@ -3,48 +3,52 @@
 To create a dd3 project to be run with the gdo framework:
 
 The gdo implies to use App.cshtml and Control.cshtml.
-The structure already present in these files allows you to easily create a new "test" configuration.
+The structure already present in these files allows you to easily create a new "visualization" configuration.
 We will suppose that you use the structure provided in this introduction.
 
 ##SETUP
 
 To define a new configuration, that is a new visualization, you will need to :
-- Add a new configuration file
-- Define the function that will run the visualization in App.cshtml
-- Define the controller to run in Control.cshtml (Optionnal if your vizualisation doesn't require a controller)
+* Add a new configuration file
+* Define the function that will run the visualization in App.cshtml
+* Define the controller function to run in Control.cshtml (Optionnal if your vizualisation doesn't require a controller)
 
 
-1. Add a configuration file inside the Configuration folder, name it and inside copy: 
-```javascript
-{
-    "id": myId,
-}
-```
+1.  Add a configuration file inside the Configuration folder, name it and inside copy: 
+ ```javascript
+ {
+     "id": myVizId,
+ }
+ ```
 
-You should replace 'myId' with an id that isn't yet given to any other dd3 visualization.
+ _You should replace 'myVizId' with an id that isn't yet given to any other dd3 visualization._
+ 
+2.  Define the function to be run when you select the new configuration    
+ Inside App.cshtml, you should see several functions defined this way :
+ ```javascript
+ test_bench['anId'] = function () { ... };
+ test_bench['anotherId'] = function () { ... };
+ ```
 
-2. Define the function to be run when you select the new configuration
-Inside App.cshtml
+ Add such a function to the file, just before the "launcher" is executed:
+ ```javascript
+ test_bench['myVizId'] = function () {
+     // Here will go your code
+ };
+ ```
 
+3. Define the controller function the same way at the end of Control.cshtml (if needed) 
+ ```javascript
+ test_bench['myVizId'] = function () {
+     // Here will go your control code
+ };
+ ```
 
+## Creation of a basic scatterplot
+To best way to think when using dd3 is to consider that you are writing a code for the global cave as if for one screen. Specifically, all dimensions have to be provided globally (with cave dimensions).    
+When displaying a scatterplot, you will proceed in few steps:
+* First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function "dd3.getDataDimensions" which takes 
 
-1. Initialize :
-
-	* Include all libraries (signalR, jQuery, peer.js, d3.js)  
-	`<script src="Scripts/d3.js"></script>`  
-	`<script src="Scripts/peer.js"></script>`  
-	`<script src="Scripts/jquery-1.10.2.min.js"></script>`  
-	`<script src="Scripts/jquery.signalR-2.2.0.min.js"></script>`  
-
-	_(Be sure to have the same signalR version as the one used on the server)_
-
-	* Include dd3.js  
-	`<script src="Scripts/dd3.v0.js"></script>`
-
-	* Listen to the ready state event, fired once dd3 is ready and connected to peer.js and signalR  
-	`dd3.on('ready', function () {`	  
-		`//Your code here`	
-	`});`
 
 2. Adapt your d3 code :	
 	* The data :	
