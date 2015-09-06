@@ -1,8 +1,14 @@
 # DD3 wiki
 
-To create a dd3 project :
+To create a dd3 project to be run with the gdo framework:
 
-_This version only allows to display a static scatterplot_
+The gdo implies to use App.cshtml and Control.cshtml.
+The structure present in these files allows you to easily provide a new "test" file to test.
+We will suppose you use the structure provided for this introduction.
+
+To define a new configuration, that is a new visualization, you will need to :
+1. Add a configuration file inside the Configuration folder, give it a name and inside write : 
+
 
 1. Initialize :
 
@@ -11,7 +17,6 @@ _This version only allows to display a static scatterplot_
 	`<script src="Scripts/peer.js"></script>`  
 	`<script src="Scripts/jquery-1.10.2.min.js"></script>`  
 	`<script src="Scripts/jquery.signalR-2.2.0.min.js"></script>`  
-	`<script src="signalr/hubs"></script>`
 
 	_(Be sure to have the same signalR version as the one used on the server)_
 
