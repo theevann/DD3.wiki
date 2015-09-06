@@ -70,7 +70,7 @@ To be retrieved this way, the data has to be already defined in the Configuratio
  }
  ```
 
- The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. It should look like this :
+ The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. It will also contain the number of readings in the data inside the property "length". It should look like this :
  ```javascript
  {
     "x": {
