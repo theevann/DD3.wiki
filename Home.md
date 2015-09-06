@@ -69,3 +69,18 @@ To be retrieved this way, the data has to be already defined in the Configuratio
      }
  }
  ```
+
+ The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. It should look like this :
+ ```javascript
+ {
+    "x": {
+      "min": 0,
+      "max": 25.6
+    },
+    "y": {
+      "min": -0.998294775794753,
+      "max": 1
+    },
+    "length": 33
+  }
+ ```
