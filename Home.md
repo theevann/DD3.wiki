@@ -17,7 +17,7 @@ To define a new configuration, that is a new visualization, you will need to :
 1.  Add a configuration file inside the Configuration folder, name it and inside copy: 
  ```javascript
  {
-     "id": myVizId,
+     "id": "myVizId",
  }
  ```
 
@@ -37,7 +37,7 @@ To define a new configuration, that is a new visualization, you will need to :
  };
  ```
 
-3. Define the controller function the same way at the end of Control.cshtml (if needed) 
+3. Define the controller function the same way at the end of Control.cshtml (if needed):
  ```javascript
  test_bench['myVizId'] = function () {
      // Here will go your control code
@@ -45,26 +45,27 @@ To define a new configuration, that is a new visualization, you will need to :
  ```
 
 ## Creation of a basic scatterplot
-To best way to think when using dd3 is to consider that you are writing a code for the global cave as if for one screen. Specifically, all dimensions have to be provided globally (with cave dimensions).    
+The best way to think when using dd3 is to consider that you are writing code for the global cave as if for one screen. Specifically, all dimensions have to be provided globally (with cave dimensions).        
 When displaying a scatterplot, you will proceed in few steps:
-* First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function "dd3.getDataDimensions" which takes 
+* Getting the data dimensions
+* Getting the data itself
+* Displaying the data
 
-
-2. Adapt your d3 code :	
-	* The data :	
-		Get your data for the scatter plot. You may provide a X scale and a Y scale, in which case these scales will be used to partition the data.		
-		`data = dd3.getData(xScale, yScale);`	
-
-	* The svg :
-		You need to get the svg element added for you by dd3 : 		
-		`var svg = dd3.svgCanvas`	
-	
-	* Say which data to send, for example :			
-		`svg.selectAll(".dot")`		
-		`.data(data).enter()`		
-		`.append("circle")`		
-		`.attr("r", 5)`		
-		`.attr("cx", function (d) { return xScale(d.x); })`	
-		`.attr("cy", function (d) { return yScale(d.y); })`	
-		`.style("fill", function (d, i) { return "black"; })`	
-		`.send();`	
+1. Getting the data dimensions    
+ First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function "dd3.getDataDimensions" which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
+ 
+ You can for example write the callback inline:
+ ```javascript
+ dd3.getDataDimensions('myData', function (dimensions) {
+     // Here you can use dimensions
+ });
+ ```
+To be retrieved this way, the data has to be already defined in the Configuration file. For this example, we can use:
+ ```javascript
+ {
+     "id": "myVizId",
+     "data": {
+         "myData": [{"x":0,"y":1},{"x":0.8,"y":0.6967067093471654},{"x":1.6,"y":-0.029199522301288815},{"x":2.4,"y":-0.7373937155412454},{"x":3.2,"y":-0.9982947757947531},{"x":4,"y":-0.6536436208636119},{"x":4.8,"y":0.0874989834394464},{"x":5.6,"y":0.7755658785102495},{"x":6.4,"y":0.9931849187581926},{"x":7.2,"y":0.6083513145322546},{"x":8,"y":-0.14550003380861354},{"x":8.8,"y":-0.811093014061656},{"x":9.6,"y":-0.984687855794127},{"x":10.4,"y":-0.5609842574272288},{"x":11.2,"y":0.2030048638187504},{"x":12,"y":0.843853958732492},{"x":12.8,"y":0.9728325656974354},{"x":13.6,"y":0.511703992453149},{"x":14.4,"y":-0.25981735621375585},{"x":15.2,"y":-0.8737369830110802},{"x":16,"y":-0.9576594803233847},{"x":16.8,"y":-0.46067858741136253},{"x":17.6,"y":0.31574375491924334},{"x":18.4,"y":0.9006401723847685},{"x":19.2,"y":0.9392203466968708},{"x":20,"y":0.40808206181339196},{"x":20.8,"y":-0.37059332583764143},{"x":21.6,"y":-0.9244717749141217},{"x":22.4,"y":-0.9175780505318613},{"x":23.2,"y":-0.35409379339635894},{"x":24,"y":0.424179007336997},{"x":24.8,"y":0.9451505141481711},{"x":25.6,"y":0.8928064017629097}]
+     }
+ }
+ ```
