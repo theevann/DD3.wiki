@@ -52,7 +52,7 @@ When displaying a scatterplot, you will proceed in few steps:
 * Displaying the data
 
 1. Getting the data dimensions    
- First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function "dd3.getDataDimensions" which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
+ First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function _"dd3.getDataDimensions"_ which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
  
  You can for example write the callback inline:
  ```javascript
@@ -70,7 +70,7 @@ To be retrieved this way, the data has to be already defined in the Configuratio
  }
  ```
 
- The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. It will also contain the number of readings in the data inside the property "length". It should look like this :
+ The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. The property _"length"_ will also contain the number of readings in the data. It should look like this :
  ```javascript
  {
     "x": {
