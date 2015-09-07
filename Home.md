@@ -107,9 +107,53 @@ Optional arguments:
 * yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
 * keys : keys to include in the response data object. Note that you have to include the xKey and yKey as well if you specify this field to get them in the response object. (Specifying an empty array [] will return no keys). Default to null, in which case the response will include all existing keys.
 
+If something goes wrong or you made a mistake when providing arguments, the console log will display error messages and the callback won't be called.
+
 So first, let's create the d3 scales we need : 
 ```javascript
 xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
 yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
 ```
-Here, we use linear scales, we precise the range using the cave dimensions stored in `dd3.cave.svgWidth` and `dd3.cave.svgHeight`, and then the domain using 
+Here, we use linear scales. We precise the range using the cave dimensions stored in `dd3.cave.svgWidth` and `dd3.cave.svgHeight`. Then we precise the domain using the `dimensions` variable got from our previous request.    Here, we decide to leave some space between the axis and the scatterplot (with `dimensions.x.min - 1` ...) in order not to have points on the axis.    
+    
+Providing scale makes it really easy to manage the space on the screen if you want for instance to have many graphs on the same page. If you have wanted just to take half the available width for this scatterplot, you could have written `.range([0, dd3.cave.svgWidth / 2])`.
+
+The code by now should look like this:
+```javascript
+test_bench['myVizId'] = function () {
+	var xScale, yScale;
+
+	dd3.getDataDimensions('myData', function (dimensions) {
+
+		xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
+		yScale = dd3.scale.linear().range([0, dd3.cave.svgHeight]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
+
+	});
+};
+```
+
+Now, let's request the data: 
+```javascript
+dd3.getPointData('scatterplot', 'myData', function (data) {
+    // Here you can play with the data
+}, xScale, yScale);
+```
+
+To write a more readable and reusable code, let's define a draw function used as callback for the data request.
+```javascript
+test_bench['myVizId'] = function () {
+	var xScale, yScale;
+
+	dd3.getDataDimensions('myData', function (dimensions) {
+
+		xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
+		yScale = dd3.scale.linear().range([0, dd3.cave.svgHeight]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
+
+        dd3.getPointData('scatterplot', 'myData', draw, xScale, yScale);
+	});
+        
+    var draw = function (data) {
+        // Here you can play with the data
+    };
+};
+```
