@@ -30,7 +30,7 @@ To define a new configuration, that is a new visualization, you will need to :
  test_bench['anotherId'] = function () { ... };
  ```
 
- Add such a function to the file, just before the "launcher" is executed:
+ Add such a function at the end of the file:
  ```javascript
  test_bench['myVizId'] = function () {
      // Here will go your code
