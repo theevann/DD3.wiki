@@ -105,3 +105,4 @@ Optional arguments:
 * yScale : the vertical scale to be used to determine which part of the data to request. If not provided, it will take as domain the min and max of the data dimension with the yKey provided and as range the whole cave SVG height.
 * xKey : the key in the data to be used as horizontal value and that is wanted in the data response. Default to 'x'.
 * yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
+* keys : keys to include in the response data object. Note that you have to include the xKey and yKey as well if you specify this field to get them in the response object. (Specifying an empty array [] will return no keys). Default to null, in which case the response will include all existing keys.
