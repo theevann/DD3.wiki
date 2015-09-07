@@ -49,7 +49,7 @@ The best way to think when using dd3 is to consider that you are writing code fo
 When displaying a scatterplot, you will proceed in few steps:
 * Getting the data dimensions
 * Getting the data itself
-* Displaying the data
+* Displaying the data    
 
 1. Getting the data dimensions    
  First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function _"dd3.getDataDimensions"_ which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
@@ -86,3 +86,15 @@ To be retrieved this way, the data has to be already defined in the Configuratio
  ```
 
  Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is _dd3.getPointData_.
+
+ The complete prototype of this function is:
+ ```javascript
+ dd3.getPointData = function (String dataName, String dataId, function callback, d3.scale scaleX, d3.scale scaleY, String xKey, String yKey, String[] keys)
+ ```
+ Let's break this down:    
+ Needed arguments:
+ * dataName : Since you can request a same dataId many times with different options (path, graph, different scales ...), you need to provide a name to uniquely identify this request. If you plan just to request the data with this id once, you can just give the dataName the same value as dataId.
+ * dataId : the unique Id of the data to request. Here "myData".
+ * callback, the function to call when data are received since the request is asynchronous.
+ Optional arguments:
+ * xScale : the horizontal scale to be used to determine which part of the data to request. You need to provide a scale that will link a domain (from the data dimensions) to a range (from the cave dimensions), thus telling which part of the data you want to use __GLOBALLY__ and which part of the cave you want to use agin __GLOBALLY__.
