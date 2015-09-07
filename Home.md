@@ -203,8 +203,7 @@ scatterGroup.selectAll("circle")
 	.attr("cx", function (d) { return xScale(d.x); })
 	.attr("cy", function (d) { return yScale(d.y); })
 	.attr("r", 3)
-	.style("fill", function (d, i) { return "black"; })
-	.style("stroke", "red");
+	.style("fill", "black");
 ```
 
 Nothing should be too surprising in the above code. However the first line is more important than it may looks, and especially `.attr("id", "dd3_myScatterplot")`.    
@@ -228,16 +227,7 @@ test_bench['myVizId'] = function () {
 		xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
 		yScale = dd3.scale.linear().range([0, dd3.cave.svgHeight]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
 
-		dd3.getPointData('pointData', 'myData', function (d) {
-			data = d;
-			draw();
-		}, xScale, yScale);
-
-		dd3.getPathData('pathData', 'myData', function (d) {
-			pathData = d;
-			draw();
-		}, xScale, yScale, 'x', 'y');
-
+		dd3.getPointData('scatterplot', 'myData', draw, xScale, yScale);
 	});
 	
 	var draw = function () {
