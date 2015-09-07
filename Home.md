@@ -47,19 +47,20 @@ To define a new configuration, that is a new visualization, you will need to :
 ## Creation of a basic scatterplot
 The best way to think when using dd3 is to consider that you are writing code for the global cave as if for one screen. Specifically, all dimensions have to be provided globally (with cave dimensions).        
 When displaying a scatterplot, you will proceed in few steps:
-* Getting the data dimensions
-* Getting the data itself
+* Getting the data dimensions    
+* Getting the data itself    
 * Displaying the data    
 
-1. Getting the data dimensions    
- First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function _"dd3.getDataDimensions"_ which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
+
+### 1. Getting the data dimensions    
+First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function `dd3.getDataDimensions` which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
  
- You can for example write the callback inline:
- ```javascript
- dd3.getDataDimensions('myData', function (dimensions) {
-     // Here you can use dimensions
- });
- ```
+You can for example write the callback inline:
+```javascript
+dd3.getDataDimensions('myData', function (dimensions) {
+    // Here you can use dimensions
+});
+```
 To be retrieved this way, the data has to be already defined in the Configuration file. For this example, we can use:
  ```javascript
  {
@@ -70,31 +71,37 @@ To be retrieved this way, the data has to be already defined in the Configuratio
  }
  ```
 
- The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. The property _"length"_ will also contain the number of readings in the data. It should look like this :
- ```javascript
- {
+The argument dimensions of the callback is an object that will includes for each key in a data reading the min and the max of this key. The property _"length"_ will also contain the number of readings in the data. It should look like this :
+```javascript
+{
     "x": {
-      "min": 0,
-      "max": 25.6
+        "min": 0,
+        "max": 25.6
     },
-    "y": {
-      "min": -0.998294775794753,
-      "max": 1
+   "y": {
+        "min": -0.998294775794753,
+        "max": 1
     },
     "length": 33
-  }
- ```
+}
+```
 
- Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is _dd3.getPointData_.
+### 2. Getting the data
 
- The complete prototype of this function is:
- ```javascript
- dd3.getPointData = function (String dataName, String dataId, function callback, d3.scale scaleX, d3.scale scaleY, String xKey, String yKey, String[] keys)
- ```
- Let's break this down:    
- Needed arguments:
- * dataName : Since you can request a same dataId many times with different options (path, graph, different scales ...), you need to provide a name to uniquely identify this request. If you plan just to request the data with this id once, you can just give the dataName the same value as dataId.
- * dataId : the unique Id of the data to request. Here "myData".
- * callback, the function to call when data are received since the request is asynchronous.
- Optional arguments:
- * xScale : the horizontal scale to be used to determine which part of the data to request. You need to provide a scale that will link a domain (from the data dimensions) to a range (from the cave dimensions), thus telling which part of the data you want to use __GLOBALLY__ and which part of the cave you want to use agin __GLOBALLY__.
+Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is `dd3.getPointData`.
+
+The complete prototype of this function is:
+```javascript
+dd3.getPointData = function (String dataName, String dataId, function callback, d3.scale scaleX, d3.scale scaleY, String xKey, String yKey, String[] keys)
+```
+Let's break this down:    
+Needed arguments:
+* dataName : Since you can request a same dataId many times with different options (path, graph, different scales ...), you need to provide a name to uniquely identify this request. If you plan just to request the data with this id once, you can just give the dataName the same value as dataId.
+* dataId : the unique Id of the data to request. Here "myData".
+* callback : the function to call when data are received since the request is asynchronous.
+
+Optional arguments:
+* xScale : the horizontal scale to be used to determine which part of the data to request. You need to provide a scale that will link a domain (from the data dimensions) to a range (from the cave dimensions), thus telling which part of the data you want to use __GLOBALLY__ and which part of the cave you want to use, again __GLOBALLY__. If not provided, it will take as domain the min and max of the data dimension with the xKey provided and as range the whole cave SVG width.
+* yScale : the vertical scale to be used to determine which part of the data to request. If not provided, it will take as domain the min and max of the data dimension with the yKey provided and as range the whole cave SVG height.
+* xKey : the key in the data to be used as horizontal value and that is wanted in the data response. Default to 'x'.
+* yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
