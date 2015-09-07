@@ -91,7 +91,7 @@ The argument dimensions of the callback is an object that will includes for each
 Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is `dd3.getPointData`.
 
 The complete prototype of this function is:
-```javascript
+````javascript`
 dd3.getPointData = function (String dataName, String dataId, function callback, d3.scale scaleX, d3.scale scaleY, String xKey, String yKey, String[] keys)
 ```
 Let's break this down:    
@@ -106,3 +106,10 @@ Optional arguments:
 * xKey : the key in the data to be used as horizontal value and that is wanted in the data response. Default to 'x'.
 * yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
 * keys : keys to include in the response data object. Note that you have to include the xKey and yKey as well if you specify this field to get them in the response object. (Specifying an empty array [] will return no keys). Default to null, in which case the response will include all existing keys.
+
+So first, let's create the d3 scales we need : 
+```javascript
+xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
+yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
+```
+Here, we use linear scales, we precise the range using the cave dimensions stored in `dd3.cave.svgWidth` and `dd3.cave.svgHeight`, and then the domain using 
