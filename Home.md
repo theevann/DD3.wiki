@@ -84,3 +84,5 @@ To be retrieved this way, the data has to be already defined in the Configuratio
     "length": 33
   }
  ```
+
+ Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is _dd3.getPointData_.
