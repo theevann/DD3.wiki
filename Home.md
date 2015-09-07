@@ -139,6 +139,9 @@ dd3.getPointData('scatterplot', 'myData', function (data) {
 }, xScale, yScale);
 ```
 
+### 3. Displaying the data
+
+Now that we have the data, we can display it !    
 To write a more readable and reusable code, let's define a draw function used as callback for the data request.
 ```javascript
 test_bench['myVizId'] = function () {
@@ -157,3 +160,48 @@ test_bench['myVizId'] = function () {
     };
 };
 ```
+
+And then we add axis: 
+```javascript
+var draw = function () {
+	var svg = dd3.svgCanvas;
+
+	// Setup Axis
+	var xAxis = d3.svg.axis().scale(xScale).orient("bottom"),
+	    yAxis = d3.svg.axis().scale(yScale).orient("left");
+
+	// x-axis
+	svg.append("g")
+	  .unwatch()
+	  .attr("class", "x axis")
+	  .attr("transform", "translate(" + [0, dd3.cave.svgHeight] + ")")
+	  .call(xAxis)
+	.append("text")
+	  .attr("class", "label")
+	  .attr("x", dd3.cave.svgWidth)
+	  .attr("y", -6)
+	  .style("text-anchor", "end")
+	  .text("X axis");
+
+	// y-axis
+	svg.append("g")
+	  .unwatch()
+	  .attr("class", "y axis")
+	  .attr("transform", "translate(" + [0, 0] + ")")
+	  .call(yAxis)
+	.append("text")
+	  .attr("class", "label")
+	  .attr("transform", "rotate(-90)")
+	  .attr("y", 6)
+	  .attr("dy", ".71em")
+	  .style("text-anchor", "end")
+	  .text("Y axis");
+};
+```
+
+Here there are a few things to note: 
+* We can retrieve the svg on which to draw with `dd3.svgCanvas`.
+* We draw the axis as if it was on a big screen, so we have to translate the x axis by `[0, dd3.cave.svgHeight]`
+* By default, all appended objects are watched by dd3 for modification in order to send them in the case they have to be displayed across other browsers. As we plot the axis on each browser, we don't want dd3 to replicate them on other browsers so we tell him not to watch the changes made to the groups containing the axis with the function `unwatch`. Everything inside a non watched groups will not be watched.
+
+The rest should be pretty clear as it's d3 code.
