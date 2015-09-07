@@ -175,27 +175,14 @@ var draw = function () {
 	  .unwatch()
 	  .attr("class", "x axis")
 	  .attr("transform", "translate(" + [0, dd3.cave.svgHeight] + ")")
-	  .call(xAxis)
-	.append("text")
-	  .attr("class", "label")
-	  .attr("x", dd3.cave.svgWidth)
-	  .attr("y", -6)
-	  .style("text-anchor", "end")
-	  .text("X axis");
+	  .call(xAxis);
 
 	// y-axis
 	svg.append("g")
 	  .unwatch()
 	  .attr("class", "y axis")
 	  .attr("transform", "translate(" + [0, 0] + ")")
-	  .call(yAxis)
-	.append("text")
-	  .attr("class", "label")
-	  .attr("transform", "rotate(-90)")
-	  .attr("y", 6)
-	  .attr("dy", ".71em")
-	  .style("text-anchor", "end")
-	  .text("Y axis");
+	  .call(yAxis);
 };
 ```
 
@@ -205,3 +192,84 @@ Here there are a few things to note:
 * By default, all appended objects are watched by dd3 for modification in order to send them in the case they have to be displayed across other browsers. As we plot the axis on each browser, we don't want dd3 to replicate them on other browsers so we tell him not to watch the changes made to the groups containing the axis with the function `unwatch`. Everything inside a non watched groups will not be watched.
 
 The rest should be pretty clear as it's d3 code.
+
+And finally, we can display the data as a scatterplot: 
+```javascript
+var scatterGroup = svg.append("g").attr("id", "dd3_myScatterplot");
+scatterGroup.selectAll("circle")
+	.data(data)
+	.enter()
+	.append("circle")
+	.attr("cx", function (d) { return xScale(d.x); })
+	.attr("cy", function (d) { return yScale(d.y); })
+	.attr("r", 3)
+	.style("fill", function (d, i) { return "black"; })
+	.style("stroke", "red");
+```
+
+Nothing should be too surprising in the above code. However the first line is more important than it may looks, and especially `.attr("id", "dd3_myScatterplot")`.    
+
+__dd3 ways of ordering elements__    
+When dd3 sends an element, it is given an order attribute that depends on the sender (browser) position in the cave and the position of the element in the sender dom. This way of doing guarantes to have a global ordering of all elements. Moreover, when an element is sent, dd3 sends along with it all the groups that it is inside and then re-creates in the receiver's dom the sender's dom hierarchy for this element.
+
+So, when you append circles to the svgCanvas, due to the global ordering, all circles sent to an other browser may end up inserted at the top of the svg or at the end. And if you have other objects than just the circles in your svg, then the circles may be appended above or under them depending on the sender/receiver.
+
+To overcome this issue, we can tell dd3 that some groups are global and will exist in every browsers. Therefore, dd3 can take such a group as reference and only recreate the sender's dom hierarchy from this reference group on, and not from the svg root element. The way to tell dd3 to consider a group as global is to add at the beggining of the group id "dd3_". When dd3 sends an element, he will go up the dom tree starting from this element to build the dom subtree it has to send to the receiver. As soon as it encounters the pattern "dd3_" at the beggining of a group id, it will stop and send the "dom subtree" built so far.
+
+So, this innocent line : `svg.append("g").attr("id", "dd3_myScatterplot")` actually carries a lot of meaning.
+
+### Final Code
+```javascript
+test_bench['myVizId'] = function () {
+	var xScale, yScale;
+
+	dd3.getDataDimensions('myData', function (dimensions) {
+
+		xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain([dimensions.x.min - 1, dimensions.x.max + 1]);
+		yScale = dd3.scale.linear().range([0, dd3.cave.svgHeight]).domain([dimensions.y.min - 1, dimensions.y.max + 1]);
+
+		dd3.getPointData('pointData', 'myData', function (d) {
+			data = d;
+			draw();
+		}, xScale, yScale);
+
+		dd3.getPathData('pathData', 'myData', function (d) {
+			pathData = d;
+			draw();
+		}, xScale, yScale, 'x', 'y');
+
+	});
+	
+	var draw = function () {
+		var svg = dd3.svgCanvas,
+			scatterGroup = svg.append("g").attr("id", "dd3_myScatterplot");
+
+		// Setup Axis
+		var xAxis = d3.svg.axis().scale(xScale).orient("bottom"),
+			yAxis = d3.svg.axis().scale(yScale).orient("left");
+
+		// x-axis
+		svg.append("g")
+		  .unwatch()
+		  .attr("class", "x axis")
+		  .attr("transform", "translate(" + [0, dd3.cave.svgHeight] + ")")
+		  .call(xAxis);
+
+		// y-axis
+		svg.append("g")
+		  .unwatch()
+		  .attr("class", "y axis")
+		  .attr("transform", "translate(" + [0, 0] + ")")
+		  .call(yAxis);
+		
+		scatterGroup.selectAll("circle")
+			.data(data)
+			.enter()
+			.append("circle")
+			.attr("cx", function (d) { return xScale(d.x); })
+			.attr("cy", function (d) { return yScale(d.y); })
+			.attr("r", 3)
+			.style("fill", "black");
+	};
+};
+```
