@@ -43,7 +43,7 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 * __Parameter__: (String, Function)
 * __Return value__: Undefined
 * __Use__: Request data dimensions of the data with given Id. The callback function is called when data is received with the dimensions as argument.
-* __See also__: [Getting data for a scatterplot](../Example:-Scatterplot#1-getting-the-data-dimensions)
+* __See also__: [Getting data for a scatterplot](./Example:-Scatterplot#1-getting-the-data-dimensions)
 * __Example__:
 ```javascript
 dd3.getDataDimensions('dataId', function (dim) {
