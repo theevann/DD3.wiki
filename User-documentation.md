@@ -100,3 +100,41 @@ rect.transition()
     .duration(1000)
     .tween('name', 'myTween');
 ```
+
+<a name="transition_attrTween" href="User-documentation#transition_attrTween">#</a> transition.<b>attrTween</b>(name, tweenName)
+
+* __Type__: Function
+* __Parameter__: (String, String)
+* __Return value__: The "this" context
+* __Use__: Identical to d3's use. However, you shouldn't pass a function for the tween argument. Instead, you need to define it with `dd3.defineAttrTween` and to use the name you have given as the argument of the tween function.
+* __Example__:
+```javascript
+// You need to define your tween first
+dd3.defineAttrTween('myTween', function () {
+    return function (t) {
+        return 42 * t;
+    }
+});
+
+rect.transition()
+    .duration(1000)
+    .attrTween('x', 'myTween');
+```
+
+<a name="transition_styleTween" href="User-documentation#transition_styleTween">#</a> transition.<b>styleTween</b>(name, tweenName[, priority])
+
+* __Type__: Function
+* __Parameter__: (String, String[, String])
+* __Return value__: The "this" context
+* __Use__: Identical to d3's use. However, you shouldn't pass a function for the tween argument. Instead, you need to define it with `dd3.defineStyleTween` and to use the name you have given as the argument of the tween function.
+* __Example__:
+```javascript
+// You need to define your tween first
+dd3.defineStyleTween('myTween', function (d, i, a) {
+    return d3.interpolate(a, "#424242");
+});
+
+rect.transition()
+    .duration(1000)
+    .styleTween('fill', 'myTween');
+```
