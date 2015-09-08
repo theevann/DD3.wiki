@@ -61,7 +61,7 @@ dd3.svgCanvas
 * __Type__: Function
 * __Parameter__: (String)
 * __Return value__: The "this" context
-* __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to defined it with `dd3.defineEase` and to pass to the name you have given as the arguments of the ease function.
+* __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to define it with `dd3.defineEase` and to use the name you have given as the argument of the ease function.
 * __Example__:
 ```javascript
 // With d3 built-in ease
@@ -78,4 +78,25 @@ rect.transition()
     .duration(1000)
     .attr('x', '42')
     .ease("customLinearEase");
+```
+
+
+<a name="transition_tween" href="User-documentation#transition_tween">#</a> transition.<b>tween</b>(name, factoryName)
+
+* __Type__: Function
+* __Parameter__: (String, String)
+* __Return value__: The "this" context
+* __Use__: Identical to d3's use. However, you shouldn't pass a function for the factory argument. Instead, you need to define it with `dd3.defineTween` and to use the name you have given as the argument of the tween function.
+* __Example__:
+```javascript
+// You need to define your tween first
+dd3.defineTween("myTween", function () {
+    return function (t) {
+        this.setAttribute("x", 42 * t);
+    }
+});
+
+rect.transition()
+    .duration(1000)
+    .tween('name', 'myTween');
 ```
