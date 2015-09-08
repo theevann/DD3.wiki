@@ -56,17 +56,26 @@ dd3.svgCanvas
 
 ## Transition
 ### Redefined functions
-<a name="transition_ease" href="User-documentation#transition_ease">#</a> transition.<b>ease</b>()
+<a name="transition_ease" href="User-documentation#transition_ease">#</a> transition.<b>ease</b>(name)
 
 * __Type__: Function
-* __Parameter__: ()
+* __Parameter__: (String)
 * __Return value__: The "this" context
-* __Use__: To tell dd3 not to watch the changes on the selection's elements. This will automatically call unwatch on all the element's children.
+* __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to defined it with `dd3.defineEase` and to pass to the name you have given as the arguments of the ease function.
 * __Example__:
 ```javascript
-dd3.svgCanvas
-    .append("g")
-    .unwatch()
-    .call(yAxis);
-// Here we use unwatch to ignore the axis as they will be displayed by all browsers
+// With d3 built-in ease
+rect.transition()
+    .duration(1000)
+    .attr('x', '42')
+    .ease("cubic");
+```
+```javascript
+// With a custom ease function
+dd3.defineEase("customLinearEase", d3.ease('linear')); // This is just for the example
+
+rect.transition()
+    .duration(1000)
+    .attr('x', '42')
+    .ease("customLinearEase");
 ```
