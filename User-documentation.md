@@ -26,3 +26,19 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 
 * __Type__: Field (Object)
 * __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side;
+
+### Watching Elements
+<a name="dd3_position" href="User-documentation#dd3_position">#</a> selection.<b>unwatch</b>()
+
+* __Type__: Function
+* __Parameter__: ()
+* __Return value__: The "this" context
+* __Use__: To tell dd3 not to watch the changes on this element. This will unwatch automatically all the element's children.
+* __Example__:
+```javascript
+dd3.svgCanvas
+    .append("g")
+    .unwatch()
+    .call(yAxis);
+// Here we use unwatch to ignore the axis as they will be displayed by all browsers
+```
