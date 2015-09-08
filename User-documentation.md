@@ -63,6 +63,7 @@ dd3.svgCanvas
 * __Parameter__: (String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to define it with `dd3.defineEase` and to use the name you have given as the argument of the ease function.
+* __See also__: <a href="User-documentation#dd3_defineEase">dd3.defineEase</a> 
 * __Example__:
 ```javascript
 // With d3 built-in ease
@@ -88,6 +89,7 @@ rect.transition()
 * __Parameter__: (String, String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you shouldn't pass a function for the factory argument. Instead, you need to define it with `dd3.defineTween` and to use the name you have given as the argument of the tween function.
+* __See also__: <a href="User-documentation#dd3_defineTween">dd3.defineTween</a> 
 * __Example__:
 ```javascript
 // You need to define your tween first
@@ -108,6 +110,7 @@ rect.transition()
 * __Parameter__: (String, String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you shouldn't pass a function for the tween argument. Instead, you need to define it with `dd3.defineAttrTween` and to use the name you have given as the argument of the tween function.
+* __See also__: <a href="User-documentation#dd3_defineAttrTween">dd3.defineAttrTween</a> 
 * __Example__:
 ```javascript
 // You need to define your tween first
@@ -128,6 +131,7 @@ rect.transition()
 * __Parameter__: (String, String[, String])
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you shouldn't pass a function for the tween argument. Instead, you need to define it with `dd3.defineStyleTween` and to use the name you have given as the argument of the tween function.
+* __See also__: <a href="User-documentation#dd3_defineStyleTween">dd3.defineStyleTween</a> 
 * __Example__:
 ```javascript
 // You need to define your tween first
@@ -177,4 +181,16 @@ thoushandsOfObjects.transition()
 * __Example__:
 ```javascript
 // See transition.tween for a more complete example.
+```
+
+<a name="dd3_defineAttrTween" href="User-documentation#dd3_defineAttrTween">#</a> dd3.<b>defineAttrTween</b>(name, function)
+
+* __Type__: Function
+* __Parameter__: (String, Function)
+* __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
+* __Use__: Register an tween function to be provided later to `transition.Attrtween`. Allow to retrieve previously registered functions providing their name.
+* __See also__: <a href="User-documentation#transition_attrTween">transition.attrTween</a> 
+* __Example__:
+```javascript
+// See transition.attrTween for a more complete example.
 ```
