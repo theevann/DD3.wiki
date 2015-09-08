@@ -176,7 +176,7 @@ thoushandsOfObjects.transition()
 * __Type__: Function
 * __Parameter__: (String, Function)
 * __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
-* __Use__: Register an tween function to be provided later to `transition.tween`. Allow to retrieve previously registered functions providing their name.
+* __Use__: Register a tween function to be provided later to `transition.tween`. Allow to retrieve previously registered functions providing their name.
 * __See also__: <a href="User-documentation#transition_tween">transition.tween</a> 
 * __Example__:
 ```javascript
@@ -188,9 +188,21 @@ thoushandsOfObjects.transition()
 * __Type__: Function
 * __Parameter__: (String, Function)
 * __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
-* __Use__: Register an tween function to be provided later to `transition.Attrtween`. Allow to retrieve previously registered functions providing their name.
+* __Use__: Register a tween function to be provided later to `transition.attrTween`. Allow to retrieve previously registered functions providing their name.
 * __See also__: <a href="User-documentation#transition_attrTween">transition.attrTween</a> 
 * __Example__:
 ```javascript
 // See transition.attrTween for a more complete example.
+```
+
+<a name="dd3_defineStyleTween" href="User-documentation#dd3_defineStyleTween">#</a> dd3.<b>defineStyleTween</b>(name, function)
+
+* __Type__: Function
+* __Parameter__: (String, Function)
+* __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
+* __Use__: Register a tween function to be provided later to `transition.styleTween`. Allow to retrieve previously registered functions providing their name.
+* __See also__: <a href="User-documentation#transition_styleTween">transition.styleTween</a> 
+* __Example__:
+```javascript
+// See transition.styleTween for a more complete example.
 ```
