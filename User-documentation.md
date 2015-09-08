@@ -54,7 +54,7 @@ dd3.svgCanvas
 ```javascript
 ```
 
-## Transition
+## Transitions
 ### Redefined functions
 <a name="transition_ease" href="User-documentation#transition_ease">#</a> transition.<b>ease</b>(name)
 
@@ -137,4 +137,19 @@ dd3.defineStyleTween('myTween', function (d, i, a) {
 rect.transition()
     .duration(1000)
     .styleTween('fill', 'myTween');
+```
+
+### Added functions
+<a name="transition_precision" href="User-documentation#transition_precision">#</a> transition.<b>precision</b>(value)
+
+* __Type__: Function
+* __Parameter__: (Double)
+* __Return value__: The "this" context
+* __Use__: The "precision" of the recipients simulation with **0 < value <= 1**. The lower the value is, the better the simulation will be and the longer it will take time to compute. Internally, dd3 will simulate the position of the object _1/value_ times to guess the recipients of the transition. To keep the approximation correct, the value should remain under 0.1. Note that if many transitions have to be simulated simultaneously, the lowest precision will be used. Default to 0.01.
+* __Example__:
+```javascript
+thoushandsOfObjects.transition()
+    .duration(1000)
+    .precision(0.1)
+    .tween('name', 'myTween');
 ```
