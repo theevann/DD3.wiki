@@ -42,9 +42,8 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 * __Type__: Function
 * __Parameter__: (String, Function)
 * __Return value__: Undefined
-* __Use__: Request data dimensions of the data with given Id. The callback function is called when data is received with the dimensions as argument.
-* __See also__: [Getting data for a scatterplot](/Example:-Scatterplot#1-getting-the-data-dimensions)
-* __See also__: [Getting data for a scatterplot](Example:-Scatterplot#1-getting-the-data-dimensions)
+* __Use__: Request data dimensions of the data with given Id. The callback function is called when data is received with the dimensions as argument. The data must be present in the configuration file of the visualization.
+* __See also__: [Getting data dimensions for a scatterplot](./Example:-Scatterplot#1-getting-the-data-dimensions)
 * __Example__:
 ```javascript
 dd3.getDataDimensions('dataId', function (dim) {
@@ -57,6 +56,35 @@ dd3.getDataDimensions('dataId', function (dim) {
     
     // Then you can request data using the scales...
 });
+```
+
+<a name="dd3_getPointData" href="User-documentation#dd3_getPointData">#</a> dd3.<b>getPointData</b>(<i>dataName, dataId, callback, scaleX, scaleY, xKey, yKey, keys</i>)
+
+* __Type__: Function
+* __Parameter__: (String, String, Function, d3.scale, d3.scale, String, String, String[])
+* __Return value__: Undefined
+* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument.
+* __See also__: [Getting data for a scatterplot](./Example:-Scatterplot#2-getting-the-data)
+* __Example__:
+```javascript
+var data;
+dd3.getDataDimensions('dataId', function (dim) {
+    var xDomain = [dim.x.min, dim.x.max],
+        yDomain = [dim.y.min, dim.y.max];
+
+    // Setup Scales
+    xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain(xDomain);
+    yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
+    
+    dd3.getPointData('pointData', 'dataId', function (d) {
+        data = d;
+        draw();
+    }, xScale, yScale);
+});
+
+var draw = function () {
+    // Here you can display your data
+};
 ```
 
 ## II - Selection
