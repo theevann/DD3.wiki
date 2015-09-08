@@ -65,12 +65,20 @@ dd3.getDataDimensions('dataId', function (dim) {
 });
 ```
 
-<a name="dd3_getPointData" href="User-documentation#dd3_getPointData">#</a> dd3.<b>getPointData</b>(<i>dataName, dataId, callback, scaleX, scaleY, xKey, yKey, keys</i>)
+<a name="dd3_getPointData" href="User-documentation#dd3_getPointData">#</a> dd3.<b>getPointData</b>(<i>dataName, dataId, callback[, scaleX, scaleY, xKey, yKey, keys]</i>)
 
 * __Type__: Function
-* __Parameter__: (String, String, Function, d3.scale, d3.scale, String, String, String[])
+* __Parameter__: (String, String, Function[, d3.scale, d3.scale, String, String, String[]])
 * __Return value__: Undefined
-* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument.
+* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument. You also should provide scales. These scales will link a domain to a range. The domain must be from the data dimensions and the range must be relative to the cave dimensions. This way you tell dd3 which part of the data you want to use __GLOBALLY__ and which part of the cave you want to use, again __GLOBALLY__. DD3 will then request the part of the data corresponding to each screen.   Arguments descriptions:
+    * dataName : The name to give to the data request. A same dataId can be requested many times with different arguments and therefore you need to provide a name to uniquely identify each request.
+    * dataId : The unique Id of the data to request.
+    * callback : The function to call when data are received (data will be passed as argument).
+    * xScale : the horizontal scale to be used to determine which part of the data to request. If not provided, it will take as domain the min and max of the data dimension with the xKey provided and as range the whole cave SVG width.
+    * yScale : the vertical scale to be used to determine which part of the data to request. If not provided, it will take as domain the min and max of the data dimension with the yKey provided and as range the whole cave SVG height.
+    * xKey : the key in the data to be used as horizontal value and that is wanted in the data response. Default to 'x'.
+    * yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
+    * keys : keys to include in the response data object. Note that if you specify this field, you will have to include the xKey and yKey as well if you want to get them in the response object. (Specifying an empty array [] will return no keys). Default to null, in which case the response will include all existing keys.
 * __See also__: [Getting data for a scatterplot](./Example:-Scatterplot#2-getting-the-data)
 * __Example__:
 ```javascript
