@@ -102,6 +102,36 @@ var draw = function () {
 };
 ```
 
+
+<a name="dd3_getPathData" href="User-documentation#dd3_getPathData">#</a> dd3.<b>getPathData</b>(<i>dataName, dataId, callback[, scaleX, scaleY, xKey, yKey, keys, approximation]</i>)
+
+* __Type__: Function
+* __Parameter__: (String, String, Function[, d3.scale, d3.scale, String, String, String[], int])
+* __Return value__: Undefined
+* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument. Please refer to [dd3.getPathData|dd3_getPathData] for more explanations and arguments description.    
+In order to get only part of the points while still beeing acurate in ploting the path, dd3 will give back more points than there are inside the screen. More precisely, it will ensure there are at least _approximation_ points before and after each point that is inside the screen.
+* __Example__:
+```javascript
+var data;
+dd3.getDataDimensions('dataId', function (dim) {
+    var xDomain = [dim.x.min, dim.x.max],
+        yDomain = [dim.y.min, dim.y.max];
+
+    // Setup Scales
+    xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain(xDomain);
+    yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
+    
+    dd3.getPathData('pathData', 'dataId', function (d) {
+        data = d;
+        draw();
+    }, xScale, yScale);
+});
+
+var draw = function () {
+    // Here you can display your data
+};
+```
+
 ## II - Selection
 ### Watching Elements
 DD3 will by default watch everything appended into the dom. To tell dd3 not to watch changes on an object (axis for example), you need to specify it clearly using `unwatch`.
