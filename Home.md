@@ -7,3 +7,5 @@ If you wanna learn more about how to _use_ dd3, check out these wiki pages:
 
 If you wanna learn more about how dd3 works, these pages are for you:
 * [The technical documentation](https://github.com/theevann/DD3/wiki/Technical-documentation)
+
+Most of it is still under construction, please be patient !
