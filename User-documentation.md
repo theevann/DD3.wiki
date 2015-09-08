@@ -1,6 +1,6 @@
 Here you can find all specific functions and attributes defined by dd3
 ***
-## dd3
+## I - dd3
 
 ### SVG
 
@@ -37,10 +37,28 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 * __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side;
 
 ### Data Request
+<a name="dd3_getDataDimensions" href="User-documentation#dd3_getDataDimensions">#</a> dd3.<b>getDataDimensions</b>(<i>dataId, callback</i>)
 
+* __Type__: Function
+* __Parameter__: (String, Function)
+* __Return value__: Undefined
+* __Use__: Request data dimensions of the data with given Id. The callback function is called when data is received with the dimensions as argument.
+* __See also__: [Getting data for a scatterplot](https://github.com/theevann/DD3/wiki/Example:-Scatterplot#1-getting-the-data-dimensions)
+* __Example__:
+```javascript
+dd3.getDataDimensions('dataId', function (dim) {
+    var xDomain = [dim.x.min, dim.x.max],
+        yDomain = [dim.y.min, dim.y.max];
 
+    // Setup Scales
+    xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain(xDomain);
+    yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
+    
+    // Then you can request data using the scales...
+});
+```
 
-## Selection
+## II - Selection
 ### Watching Elements
 <a name="selection_unwatch" href="User-documentation#selection_unwatch">#</a> selection.<b>unwatch</b>()
 
@@ -67,7 +85,7 @@ dd3.svgCanvas
 ```javascript
 ```
 
-## Transitions
+## III - Transitions
 ### Redefined functions
 <a name="transition_ease" href="User-documentation#transition_ease">#</a> transition.<b>ease</b>(name)
 
@@ -75,7 +93,7 @@ dd3.svgCanvas
 * __Parameter__: (String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to define it with `dd3.defineEase` and to use the name you have given as the argument of the ease function.
-* __See also__: <a href="User-documentation#dd3_defineEase">dd3.defineEase</a> 
+* __See also__: [dd3.defineEase](User-documentation#dd3_defineEase)
 * __Example__:
 ```javascript
 // With d3 built-in ease
