@@ -1,6 +1,7 @@
 Here you can find all specific functions and attributes defined by dd3
 ***
-## Position
+## dd3
+### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
 
 * __Type__: Function
