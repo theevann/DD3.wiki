@@ -1,6 +1,6 @@
 Here you can find all specific functions and attributes defined by dd3
 ***
-### Position
+## Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
 
 * __Type__: Function
@@ -17,23 +17,51 @@ p.left(0); // Gives the distance from the screen left side to the svg left side;
 p.top(0); // Gives the distance from the screen top side to the svg top side;
 ```
 
-<a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>.<b>svg</b>
+<a name="dd3_position_svg" href="User-documentation#dd3_position_svg">#</a> dd3.<b>position</b>.<b>svg</b>
 
 * __Type__: Field (Object)
 * __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global svg left/top side;
 
-<a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>.<b>html</b>
+<a name="dd3_position_html" href="User-documentation#dd3_position_html">#</a> dd3.<b>position</b>.<b>html</b>
 
 * __Type__: Field (Object)
 * __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side;
 
+## Selection
 ### Watching Elements
-<a name="dd3_position" href="User-documentation#dd3_position">#</a> selection.<b>unwatch</b>()
+<a name="selection_unwatch" href="User-documentation#selection_unwatch">#</a> selection.<b>unwatch</b>()
 
 * __Type__: Function
 * __Parameter__: ()
 * __Return value__: The "this" context
-* __Use__: To tell dd3 not to watch the changes on this element. This will unwatch automatically all the element's children.
+* __Use__: To tell dd3 not to watch the changes on the selection's elements. This will automatically call unwatch on all the element's children.
+* __Example__:
+```javascript
+dd3.svgCanvas
+    .append("g")
+    .unwatch()
+    .call(yAxis);
+// Here we use unwatch to ignore the axis as they will be displayed by all browsers
+```
+
+<a name="selection_watch" href="User-documentation#selection_watch">#</a> selection.<b>watch</b>()
+
+* __Type__: Function
+* __Parameter__: ()
+* __Return value__: The "this" context
+* __Use__: To tell dd3 to watch the changes on the selection's elements. This will **not** watch automatically the element's children.
+* __Example__:
+```javascript
+```
+
+## Transition
+### Redefined functions
+<a name="transition_ease" href="User-documentation#transition_ease">#</a> transition.<b>ease</b>()
+
+* __Type__: Function
+* __Parameter__: ()
+* __Return value__: The "this" context
+* __Use__: To tell dd3 not to watch the changes on the selection's elements. This will automatically call unwatch on all the element's children.
 * __Example__:
 ```javascript
 dd3.svgCanvas
