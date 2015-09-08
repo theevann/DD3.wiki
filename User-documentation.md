@@ -1,6 +1,14 @@
 Here you can find all specific functions and attributes defined by dd3
 ***
 ## dd3
+
+### SVG
+
+<a name="dd3_svgCanvas" href="User-documentation#dd3_svgCanvas">#</a> dd3.<b>svgCanvas</b>
+
+* __Type__: Field (d3 selection)
+* __Use__: This is a d3 selection containing the svg element on which to draw. It is often useful to define a local variable storing it : `var svg = dd3.svgCanvas;`. (Note that this is note the root svg element but a group appended to it. You must **not** use the root svg directly).
+
 ### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
 
@@ -27,6 +35,10 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 
 * __Type__: Field (Object)
 * __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side;
+
+### Data Request
+
+
 
 ## Selection
 ### Watching Elements
