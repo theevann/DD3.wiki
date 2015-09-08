@@ -43,7 +43,7 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 * __Parameter__: (String, Function)
 * __Return value__: Undefined
 * __Use__: Request data dimensions of the data with given Id. The callback function is called when data is received with the dimensions as argument.
-* __See also__: [Getting data for a scatterplot](https://github.com/theevann/DD3/wiki/Example:-Scatterplot#1-getting-the-data-dimensions)
+* __See also__: [Getting data for a scatterplot](Example:-Scatterplot#1-getting-the-data-dimensions)
 * __Example__:
 ```javascript
 dd3.getDataDimensions('dataId', function (dim) {
@@ -93,7 +93,7 @@ dd3.svgCanvas
 * __Parameter__: (String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to define it with `dd3.defineEase` and to use the name you have given as the argument of the ease function.
-* __See also__: [dd3.defineEase](dd3_defineEase)
+* __See also__: [dd3.defineEase](User-documentation#dd3_defineEase)
 * __Example__:
 ```javascript
 // With d3 built-in ease
@@ -119,7 +119,7 @@ rect.transition()
 * __Parameter__: (String, String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you shouldn't pass a function for the factory argument. Instead, you need to define it with `dd3.defineTween` and to use the name you have given as the argument of the tween function.
-* __See also__: <a href="User-documentation#dd3_defineTween">dd3.defineTween</a> 
+* __See also__: [dd3.defineTween](User-documentation#dd3_defineTween)
 * __Example__:
 ```javascript
 // You need to define your tween first
