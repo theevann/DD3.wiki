@@ -151,5 +151,29 @@ rect.transition()
 thoushandsOfObjects.transition()
     .duration(1000)
     .precision(0.1)
-    .tween('name', 'myTween');
+    .attr('x', 42);
+```
+
+<a name="dd3_defineEase" href="User-documentation#dd3_defineEase">#</a> dd3.<b>defineEase</b>(name, function)
+
+* __Type__: Function
+* __Parameter__: (String, Function)
+* __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
+* __Use__: Register an ease function to be provided later to `transition.ease`. Allow to retrieve previously registered functions providing their name.
+* __See also__: <a href="User-documentation#transition_ease">transition.ease</a> 
+* __Example__:
+```javascript
+// See transition.ease for a more complete example.
+```
+
+<a name="dd3_defineTween" href="User-documentation#dd3_defineTween">#</a> dd3.<b>defineTween</b>(name, function)
+
+* __Type__: Function
+* __Parameter__: (String, Function)
+* __Return value__: The name if 'function' is given - the function with the corresponding name otherwise
+* __Use__: Register an tween function to be provided later to `transition.tween`. Allow to retrieve previously registered functions providing their name.
+* __See also__: <a href="User-documentation#transition_tween">transition.tween</a> 
+* __Example__:
+```javascript
+// See transition.tween for a more complete example.
 ```
