@@ -1,6 +1,6 @@
-Here you can find all specific functions and attributes defined by dd3
-***
-Contents:
+Here you can find all specific public functions and fields (re)defined by dd3
+
+### Contents:
 * [I - dd3](User-documentation#i---dd3)
 * [II - Selection](User-documentation#ii---selection)
 * [III - Transitions](User-documentation#iii---transitions)
