@@ -108,7 +108,7 @@ var draw = function () {
 * __Type__: Function
 * __Parameter__: (String, String, Function[, d3.scale, d3.scale, String, String, String[], int])
 * __Return value__: Undefined
-* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument. Please refer to [dd3.getPathData|dd3_getPathData] for more explanations and arguments description.    
+* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument. Please refer to [dd3.getPointData|User-documentation#dd3_getPointData] for more explanations and arguments description.    
 In order to get only part of the points while still beeing acurate in ploting the path, dd3 will give back more points than there are inside the screen. More precisely, it will ensure there are at least _approximation_ points before and after each point that is inside the screen.
 * __Example__:
 ```javascript
