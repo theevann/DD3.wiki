@@ -93,7 +93,7 @@ dd3.svgCanvas
 * __Parameter__: (String)
 * __Return value__: The "this" context
 * __Use__: Identical to d3's use. However, you cannot pass a function as argument. If you want to use a custom ease function, you need to define it with `dd3.defineEase` and to use the name you have given as the argument of the ease function.
-* __See also__: [dd3.defineEase](User-documentation#dd3_defineEase)
+* __See also__: [[dd3.defineEase|User-documentation#dd3_defineEase]]
 * __Example__:
 ```javascript
 // With d3 built-in ease
