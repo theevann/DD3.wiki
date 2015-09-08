@@ -1,11 +1,12 @@
 This page will help you step by step in the creation of a dd3 project to be run with the gdo framework.
 ***
 
+**Note:**
 The gdo implies to use App.cshtml and Control.cshtml.
 The structure already present in these files allows you to easily create a new "visualization" configuration.
 We will suppose that you use the structure provided in this introduction.
 
-#SETUP
+# SETUP
 
 To define a new configuration, that is a new visualization, you will need to :
 * Add a new configuration file
@@ -43,7 +44,7 @@ To define a new configuration, that is a new visualization, you will need to :
  };
  ```
 
-## Creation of a basic scatterplot
+# Creation of a basic scatterplot
 The best way to think when using dd3 is to consider that you are writing code for the global cave as if for one screen. Specifically, all dimensions have to be provided globally (with cave dimensions).        
 When displaying a scatterplot, you will proceed in few steps:
 * Getting the data dimensions    
@@ -51,7 +52,7 @@ When displaying a scatterplot, you will proceed in few steps:
 * Displaying the data    
 
 
-### 1. Getting the data dimensions    
+## 1. Getting the data dimensions    
 First, you need to get the data dimensions to adapt the scale domain and to request only the part of the data you need. For this purpose, dd3 provide the function `dd3.getDataDimensions` which takes 2 arguments : the id of the data and the callback function to call once the dimensions are received.   
  
 You can for example write the callback inline:
@@ -85,7 +86,7 @@ The argument dimensions of the callback is an object that will includes for each
 }
 ```
 
-### 2. Getting the data
+## 2. Getting the data
 
 Once this is done we can create some d3 scales to request data. To request data for different types of visualization, dd3 provide a few functions (see request data section for more on this). The function we need when we simply want for each screen to get points that falls in the screen is `dd3.getPointData`.
 
@@ -138,7 +139,7 @@ dd3.getPointData('scatterplot', 'myData', function (data) {
 }, xScale, yScale);
 ```
 
-### 3. Displaying the data
+## 3. Displaying the data
 
 Now that we have the data, we can display it !    
 To write a more readable and reusable code, let's define a draw function used as callback for the data request.
