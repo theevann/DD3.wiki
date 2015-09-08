@@ -1,12 +1,11 @@
-# DD3 wiki
-
-To create a dd3 project to be run with the gdo framework:
+This page will help you step by step in the creation of a dd3 project to be run with the gdo framework.
+***
 
 The gdo implies to use App.cshtml and Control.cshtml.
 The structure already present in these files allows you to easily create a new "visualization" configuration.
 We will suppose that you use the structure provided in this introduction.
 
-##SETUP
+#SETUP
 
 To define a new configuration, that is a new visualization, you will need to :
 * Add a new configuration file
