@@ -104,6 +104,8 @@ var draw = function () {
 
 ## II - Selection
 ### Watching Elements
+DD3 will by default watch everything appended in the dom. To tell dd3 not to watch changes on an object (axis for example), you need to specify it clearly using `unwatch`.
+
 <a name="selection_unwatch" href="User-documentation#selection_unwatch">#</a> selection.<b>unwatch</b>()
 
 * __Type__: Function
