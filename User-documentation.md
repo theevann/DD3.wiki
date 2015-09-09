@@ -10,7 +10,6 @@ Here you can find all specific public functions and fields (re)defined by dd3
 ## I - dd3
 
 ### Useful fields
-
 <a name="dd3_svgCanvas" href="User-documentation#dd3_svgCanvas">#</a> dd3.<b>svgCanvas</b>
 
 * __Type__: Field (d3 selection)
@@ -24,12 +23,23 @@ Here you can find all specific public functions and fields (re)defined by dd3
 <a name="dd3_cave" href="User-documentation#dd3_cave">#</a> dd3.<b>cave</b>
 
 * __Type__: Field (Object)
-* __Use__: Store global information about the current cave configuration. You can retrieve information like the number of columns, rows, the global margins. You can also access the width and height of the cave. Note that except specific occasion, you shouldn't use the fields `dd3.cave.width` and `dd3.cave.height` but rather `dd3.cave.svgWidth` and `dd3.cave.svgHeight`.
+* __Use__: Store global information about the current cave configuration. You can retrieve information like the number of columns, rows, the global margins. You can also access the width and height of the cave. Note that except specific occasion, you shouldn't use the fields `dd3.cave.width` and `dd3.cave.height` but rather `dd3.cave.svgWidth` and `dd3.cave.svgHeight`. The svgWidth and svgHeight fields take into account global margins and therefore define the actual available svg width and height you should use for display.
 
 <a name="dd3_browser" href="User-documentation#dd3_browser">#</a> dd3.<b>browser</b>
 
 * __Type__: Field (Object)
-* __Use__: 
+* __Use__: Store information about the current browser configuration. You can retrieve information like the browser clientId, the row and column, the local margins. You can also access the width and height of the browser. Note that except specific occasion, you shouldn't use the fields `dd3.browser.width` and `dd3.browser.height` but rather `dd3.browser.svgWidth` and `dd3.browser.svgHeight`. The svgWidth and svgHeight fields take into account (local) margins and therefore define the actual available svg width and height on this specific screen.
+
+### Getting and listening to State
+<a name="dd3_state href="User-documentation#dd3_state">#</a> dd3.<b>state</b>
+
+* __Type__: Function
+* __Use__:
+
+<a name="dd3_on href="User-documentation#dd3_on">#</a> dd3.<b>on</b>
+
+* __Type__: Function
+* __Use__:
 
 ### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
