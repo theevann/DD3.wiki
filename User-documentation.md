@@ -59,6 +59,21 @@ if (dd3.state() === "ready") {
 }
 ```
 
+### Synchronizing
+<a name="dd3_synchronize" href="User-documentation#dd3_synchronize">#</a> dd3.<b>synchronize</b>(<i>callback</i>)
+
+* __Type__: Function
+* __Parameter__: (Function)
+* __Return value__: Undefined
+* __Use__: Send a 'synchronize signal' to the server. Once every browsers have sent this signal, the server will answer back to everyone and dd3 will then trigger the callback. This allows you for example to resynchronize an animation that indefinitely repeat through timeout, or to be sure to trigger some events in the same time.
+```javascript
+var f = function () {
+    animate();
+    setTimeout(dd3.synchronize.bind(null, f), 10000);
+};
+
+```
+
 ### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
 
