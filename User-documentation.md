@@ -9,12 +9,27 @@ Here you can find all specific public functions and fields (re)defined by dd3
 
 ## I - dd3
 
-### SVG
+### Useful fields
 
 <a name="dd3_svgCanvas" href="User-documentation#dd3_svgCanvas">#</a> dd3.<b>svgCanvas</b>
 
 * __Type__: Field (d3 selection)
 * __Use__: This is a d3 selection containing the svg element on which to draw. It is often useful to define a local variable storing it : `var svg = dd3.svgCanvas;`. (Note that this is note the root svg element but a group appended to it. You must **not** use the root svg directly).
+
+<a name="dd3_peers" href="User-documentation#dd3_peers">#</a> dd3.<b>peers</b>
+
+* __Type__: Field (Object)
+* __Use__: This is the peer object created by dd3. You shouldn't use its methods directly. You can access many useful fields like peers.id (the peer id), peers.peers (a 2 dimensionnal array of the other peers in the cave) and peers.peer (the initial peer created by Peer.js).
+
+<a name="dd3_cave" href="User-documentation#dd3_cave">#</a> dd3.<b>cave</b>
+
+* __Type__: Field (Object)
+* __Use__: Store global information about the current cave configuration. You can retrieve information like the number of columns, rows, the global margins. You can also access the width and height of the cave. Note that except specific occasion, you shouldn't use the fields `dd3.cave.width` and `dd3.cave.height` but rather `dd3.cave.svgWidth` and `dd3.cave.svgHeight`.
+
+<a name="dd3_browser" href="User-documentation#dd3_browser">#</a> dd3.<b>browser</b>
+
+* __Type__: Field (Object)
+* __Use__: 
 
 ### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
@@ -82,7 +97,6 @@ dd3.getDataDimensions('dataId', function (dim) {
 * __See also__: [Getting data for a scatterplot](./Example:-Scatterplot#2-getting-the-data)
 * __Example__:
 ```javascript
-var data;
 dd3.getDataDimensions('dataId', function (dim) {
     var xDomain = [dim.x.min, dim.x.max],
         yDomain = [dim.y.min, dim.y.max];
@@ -91,17 +105,13 @@ dd3.getDataDimensions('dataId', function (dim) {
     xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain(xDomain);
     yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
     
-    dd3.getPointData('pointData', 'dataId', function (d) {
-        data = d;
-        draw();
-    }, xScale, yScale);
+    dd3.getPointData('pointData', 'dataId', draw, xScale, yScale);
 });
 
-var draw = function () {
+var draw = function (data) {
     // Here you can display your data
 };
 ```
-
 
 <a name="dd3_getPathData" href="User-documentation#dd3_getPathData">#</a> dd3.<b>getPathData</b>(<i>dataName, dataId, callback[, scaleX, scaleY, xKey, yKey, keys, approximation]</i>)
 
