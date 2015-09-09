@@ -31,10 +31,10 @@ Here you can find all specific public functions and fields (re)defined by dd3
 * __Use__: Store information about the current browser configuration. You can retrieve information like the browser clientId, the row and column, the local margins. You can also access the width and height of the browser. Note that except specific occasion, you shouldn't use the fields `dd3.browser.width` and `dd3.browser.height` but rather `dd3.browser.svgWidth` and `dd3.browser.svgHeight`. The svgWidth and svgHeight fields take into account (local) margins and therefore define the actual available svg width and height on this specific screen.
 
 ### Getting and listening to State
-<a name="dd3_state" href="User-documentation#dd3_state">#</a> dd3.<b>state</b>
+<a name="dd3_state" href="User-documentation#dd3_state">#</a> dd3.<b>state</b>()
 
 * __Type__: Function
-* __Parameter__: (String)
+* __Parameter__: ()
 * __Return value__: A string containing the current state
 * __Use__: Can be used to test dd3 state. State may be one of these : ['connecting', 'ready', 'fatal'].
 * __Example__:
@@ -44,7 +44,7 @@ if (dd3.state() === "ready") {
 } 
 ```
 
-<a name="dd3_on" href="User-documentation#dd3_on">#</a> dd3.<b>on</b>
+<a name="dd3_on" href="User-documentation#dd3_on">#</a> dd3.<b>on</b>()
 
 * __Type__: Function
 * __Parameter__: (String, Function)
