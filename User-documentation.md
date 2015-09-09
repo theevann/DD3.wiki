@@ -44,12 +44,12 @@ if (dd3.state() === "ready") {
 } 
 ```
 
-<a name="dd3_on" href="User-documentation#dd3_on">#</a> dd3.<b>on</b>()
+<a name="dd3_on" href="User-documentation#dd3_on">#</a> dd3.<b>on</b>(state, listenerFunction)
 
 * __Type__: Function
 * __Parameter__: (String, Function)
 * __Return value__: A Boolean value (true if state exist, false otherwise)
-* __Use__: Used to register listener for dd3 state changes. State may be one of these : ['connecting', 'ready', 'fatal']. The main use is to wait for the ready event.
+* __Use__: Used to register listener for dd3 state changes. the function listenerFunction will be called when the state changes to state. Note that if state is already the one specified, the function won't be triggered. State may be one of these : ['connecting', 'ready', 'fatal']. The main use is to wait for the ready event.
 * __Example__:
 ```javascript
 if (dd3.state() === "ready") {
