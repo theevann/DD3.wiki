@@ -34,12 +34,30 @@ Here you can find all specific public functions and fields (re)defined by dd3
 <a name="dd3_state" href="User-documentation#dd3_state">#</a> dd3.<b>state</b>
 
 * __Type__: Function
-* __Use__:
+* __Parameter__: (String)
+* __Return value__: A string containing the current state
+* __Use__: Can be used to test dd3 state. State may be one of these : ['connecting', 'ready', 'fatal'].
+* __Example__:
+```javascript
+if (dd3.state() === "ready") {
+    launchViz();
+} 
+```
 
 <a name="dd3_on" href="User-documentation#dd3_on">#</a> dd3.<b>on</b>
 
 * __Type__: Function
-* __Use__:
+* __Parameter__: (String, Function)
+* __Return value__: A Boolean value (true if state exist, false otherwise)
+* __Use__: Used to register listener for dd3 state changes. State may be one of these : ['connecting', 'ready', 'fatal']. The main use is to wait for the ready event.
+* __Example__:
+```javascript
+if (dd3.state() === "ready") {
+    launchViz();
+}  else {
+    dd3.on('ready', launchViz);
+}
+```
 
 ### Position
 <a name="dd3_position" href="User-documentation#dd3_position">#</a> dd3.<b>position</b>(<i>context1, range1, context2, range2</i>)
@@ -61,12 +79,12 @@ p.top(0); // Gives the distance from the screen top side to the svg top side;
 <a name="dd3_position_svg" href="User-documentation#dd3_position_svg">#</a> dd3.<b>position</b>.<b>svg</b>
 
 * __Type__: Field (Object)
-* __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global svg left/top side;
+* __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global svg left/top side.
 
 <a name="dd3_position_html" href="User-documentation#dd3_position_html">#</a> dd3.<b>position</b>.<b>html</b>
 
 * __Type__: Field (Object)
-* __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side;
+* __Use__: This object contains two integer "left" and "top" that defines the distance from the screen left/top side to the global html left/top side.
 
 ### Data Request
 <a name="dd3_getDataDimensions" href="User-documentation#dd3_getDataDimensions">#</a> dd3.<b>getDataDimensions</b>(<i>dataId, callback</i>)
