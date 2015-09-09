@@ -112,7 +112,6 @@ var draw = function () {
 In order to get only part of the points while still beeing acurate in ploting the path, dd3 will give back more points than there are inside the screen. More precisely, it will ensure there are at least _approximation_ points before and after each point that is inside the screen.
 * __Example__:
 ```javascript
-var data;
 dd3.getDataDimensions('dataId', function (dim) {
     var xDomain = [dim.x.min, dim.x.max],
         yDomain = [dim.y.min, dim.y.max];
@@ -121,13 +120,37 @@ dd3.getDataDimensions('dataId', function (dim) {
     xScale = dd3.scale.linear().range([0, dd3.cave.svgWidth]).domain(xDomain);
     yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
     
-    dd3.getPathData('pathData', 'dataId', function (d) {
-        data = d;
-        draw();
-    }, xScale, yScale);
+    dd3.getPathData('pathData', 'dataId', draw, xScale, yScale);
 });
 
-var draw = function () {
+var draw = function (data) {
+    // Here you can display your data
+};
+```
+
+<a name="dd3_getBarData" href="User-documentation#dd3_getBarData">#</a> dd3.<b>getBarData</b>(<i>dataName, dataId, callback[, scale, orderingKey, keys, orientation)]</i>)
+
+* __Type__: Function
+* __Parameter__: (String, String, Function, d3.scale[, String, String[], String])
+* __Return value__: Undefined
+* __Use__: Request data with given Id. The callback function is called when data is received with the data as argument. Please refer to [[dd3.getPointData|User-documentation#dd3_getPointData]] for more explanations and arguments description.    
+The scale provided has to be an **ordinal scale**.    
+Here, you should choose the orientation of the barChart among : ("bottom", "top", "left", "right"). Default is "bottom".    
+You can also to provide a key on which to order the data (default is null, which doesn't reorder the data).
+* __Example__:
+```javascript
+dd3.getDataDimensions('dataId', function (dim) {
+    var xDomain = d3.range(dim.length),
+        yDomain = [dim.y.min, dim.y.max];
+
+    // Setup Scales
+    xScale = dd3.scale.ordinal().rangeBands([0, dd3.cave.svgWidth], 0.2).domain(xDomain);
+    yScale = dd3.scale.linear().range([dd3.cave.svgHeight, 0]).domain(yDomain);
+    
+    dd3.getBarData('barData', 'dataId', draw, xScale, 'gdp');
+});
+
+var draw = function (data) {
     // Here you can display your data
 };
 ```
