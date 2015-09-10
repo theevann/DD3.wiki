@@ -44,3 +44,11 @@ Initialization happens in 5 steps:
 * Finally, dd3 will receive the cave configuration from the signalR server. The function called is `init.getCaveConfiguration`. This function will initialize the cave and browser dimensions as well as the dd3.peer object. Then, this function finishes the initialization by calling `launch` that will define all dd3 functions.
 
 ### The 'launch' function
+All dd3 functions are created there:
+* Global - Local positionning
+* Data request and reception from server
+* Peer to peer connection, sending and reception
+* Objects/transitions reception (from peer)
+* Synchronizing
+* Watching changes, selections and insertions inside the dom
+* Preparing and Sending data to other peers
