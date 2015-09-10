@@ -52,3 +52,5 @@ All dd3 functions are created there:
 * Synchronizing
 * Watching changes, selections and insertions inside the dom
 * Preparing and Sending data to other peers
+* Watch, unwatch and filtering functions
+* Transitions
