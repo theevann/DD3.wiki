@@ -107,7 +107,7 @@ Optional arguments:
 * yKey : the key in the data to be used as vertical value and that is wanted in the data response. Default to 'y'.
 * keys : keys to include in the response data object. Note that you have to include the xKey and yKey as well if you specify this field to get them in the response object. (Specifying an empty array [] will return no keys). Default to null, in which case the response will include all existing keys.
 
-If something goes wrong or you made a mistake when providing arguments, the console log will display error messages and the callback won't be called.
+If something goes wrong or you made a mistake when providing arguments, the console log will display error messages but the callback will still be called.
 
 So first, let's create the d3 scales we need : 
 ```javascript
